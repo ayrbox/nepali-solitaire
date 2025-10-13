@@ -1,27 +1,40 @@
 'use client';
+import React, { MouseEventHandler } from 'react';
 
-import React, {
-  ButtonHTMLAttributes,
-  EventHandler,
-  MouseEventHandler,
-} from 'react';
-
-import {
-  SUITS,
-  RANKS,
-  CardType,
-  RankType,
-  SuitType,
-  RankName,
-  SuitName,
-} from '../../lib/constants';
-import NewCard, { CardName, deckOfCards } from '../../components/Card/NewCard';
+import NewCard, { Card } from '../../components/Card/NewCard';
 import { shuffle } from 'lodash';
 
-const cards: CardName[] = Object.keys(deckOfCards) as CardName[];
+type CardStack = {
+  key: string;
+  card: Card;
+  value: number;
+}[];
+
+const deckOfCards: CardStack = [
+  {
+    key: crypto.randomUUID(),
+    card: 'Ace_Of_Heart',
+    value: 1,
+  },
+  {
+    key: crypto.randomUUID(),
+    card: 'Ace_Of_Club',
+    value: 1,
+  },
+  {
+    key: crypto.randomUUID(),
+    card: 'King_Of_Spade',
+    value: 1,
+  },
+  {
+    key: crypto.randomUUID(),
+    card: '7_Of_Spade',
+    value: 7,
+  },
+];
 
 const Samples: React.FC = () => {
-  const [deck, setDeck] = React.useState<CardName[]>(cards);
+  const [deck, setDeck] = React.useState<CardStack>(deckOfCards);
 
   const handleShuffle: MouseEventHandler = (e) => {
     e.preventDefault();
@@ -38,8 +51,8 @@ const Samples: React.FC = () => {
         Shuffle
       </button>
       <div className="grid grid-cols-7 gap-y-4 justify-items-center">
-        {deck.map((key) => (
-          <NewCard key={key} card={key} selected={false} />
+        {deck.map((c) => (
+          <NewCard key={c.key} card={c.card} selected={false} />
         ))}
       </div>
       <pre>{JSON.stringify(deck, null, 2)}</pre>

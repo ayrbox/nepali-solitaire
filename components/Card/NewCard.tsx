@@ -17,45 +17,6 @@ type RankName =
   | 'Queen'
   | 'King';
 
-export type Card = `${RankName}_Of_${Suit}`;
-
-import {
-  Ace,
-  Two,
-  Three,
-  Four,
-  Five,
-  Six,
-  Seven,
-  Eight,
-  Nine,
-  Ten,
-  Jack,
-  Queen,
-  King,
-} from '../Cards';
-
-const CARD_MAPPING = {
-  ace: Ace,
-  two: Two,
-  three: Three,
-  four: Four,
-  five: Five,
-  six: Six,
-  seven: Seven,
-  eight: Eight,
-  nine: Nine,
-  ten: Ten,
-  jack: Jack,
-  queen: Queen,
-  king: King,
-} as const;
-
-interface CardProps {
-  card: Card;
-  selected: boolean;
-}
-
 type CardSymbol = '&clubs;' | '&diams;' | '&spades;' | '&hearts;';
 type CardColor = '#000' | '#df0000';
 type Rank =
@@ -73,8 +34,11 @@ type Rank =
   | 'Q'
   | 'K';
 
-export type CardName = keyof typeof deckOfCards;
-export const deckOfCards: Record<Card, { suit: Suit; rank: Rank }> = {
+export type Card = `${RankName}_Of_${Suit}`;
+
+/**
+ * Maps name of card with suit and rank */
+const cardMapping: Record<Card, { suit: Suit; rank: Rank }> = {
   Ace_Of_Club: { suit: 'Club', rank: 'A' },
   '2_Of_Club': { suit: 'Club', rank: '2' },
   '3_Of_Club': { suit: 'Club', rank: '3' },
@@ -88,7 +52,6 @@ export const deckOfCards: Record<Card, { suit: Suit; rank: Rank }> = {
   Jack_Of_Club: { suit: 'Club', rank: 'J' },
   Queen_Of_Club: { suit: 'Club', rank: 'Q' },
   King_Of_Club: { suit: 'Club', rank: 'K' },
-
   Ace_Of_Spade: { suit: 'Spade', rank: 'A' },
   '2_Of_Spade': { suit: 'Spade', rank: '2' },
   '3_Of_Spade': { suit: 'Spade', rank: '3' },
@@ -102,7 +65,6 @@ export const deckOfCards: Record<Card, { suit: Suit; rank: Rank }> = {
   Jack_Of_Spade: { suit: 'Spade', rank: 'J' },
   Queen_Of_Spade: { suit: 'Spade', rank: 'Q' },
   King_Of_Spade: { suit: 'Spade', rank: 'K' },
-
   Ace_Of_Diamond: { suit: 'Diamond', rank: 'A' },
   '2_Of_Diamond': { suit: 'Diamond', rank: '2' },
   '3_Of_Diamond': { suit: 'Diamond', rank: '3' },
@@ -116,7 +78,6 @@ export const deckOfCards: Record<Card, { suit: Suit; rank: Rank }> = {
   Jack_Of_Diamond: { suit: 'Diamond', rank: 'J' },
   Queen_Of_Diamond: { suit: 'Diamond', rank: 'Q' },
   King_Of_Diamond: { suit: 'Diamond', rank: 'K' },
-
   Ace_Of_Heart: { suit: 'Heart', rank: 'A' },
   '2_Of_Heart': { suit: 'Heart', rank: '2' },
   '3_Of_Heart': { suit: 'Heart', rank: '3' },
@@ -183,8 +144,12 @@ const Base: React.FC<{
   );
 };
 
+interface CardProps {
+  card: Card;
+  selected: boolean;
+}
 const NewCard: React.FC<CardProps> = ({ card, selected }) => {
-  const { rank, suit } = deckOfCards[card];
+  const { rank, suit } = cardMapping[card];
   return (
     <Base rank={rank} suit={suit}>
       MORE HERE
