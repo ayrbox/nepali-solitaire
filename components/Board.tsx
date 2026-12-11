@@ -4,10 +4,10 @@ import React, { useState, useEffect } from 'react';
 import clsx from 'clsx';
 import uniq from 'lodash/uniq';
 
-import { useDeck } from '../../contexts/Deck';
-import { useBoard } from '../../contexts/BoardContext';
+import { useDeck } from '../contexts/Deck';
+import { useBoard } from '../contexts/BoardContext';
 
-import Position from '../Position';
+import Position from './Position';
 
 const Board: React.FC = () => {
   const [selectedItems, setSelectedItems] = useState<string[]>([]);

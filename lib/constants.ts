@@ -4,29 +4,6 @@ export interface SuitType {
   color: string;
 }
 
-type Suit = 'Club' | 'Diamond' | 'Spade' | 'Heart';
-type Rank =
-  | 'Ace'
-  | '2'
-  | '3'
-  | '4'
-  | '5'
-  | '6'
-  | '7'
-  | '8'
-  | '9'
-  | '10'
-  | 'Jack'
-  | 'Queen'
-  | 'King';
-
-type Card = `${Rank}_Of_${Suit}`;
-
-export const C = new Map<Card, { name: string; sym: string; color: string }>([
-  ['Ace_Of_Spade', { name: 'A', sym: '&clubs', color: '#000' }],
-  ['Ace_Of_Club', { name: 'A', sym: '&clubs', color: '#000' }],
-]);
-
 export const SUIT = {
   club: {
     name: 'club',

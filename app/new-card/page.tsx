@@ -10,6 +10,37 @@ type CardStack = {
   value: number;
 }[];
 
+// generate a deck/s of card
+// get new deck of card
+// assign unique key
+// assign the value
+// name of the card
+/*
+ 
+const newDeck = decks.cars.map<CardStack>((c) => {
+
+let value = -1;
+switch(c) {
+case "A":
+  value = 1;
+  break;
+case "2":
+  value = 1;
+  break;
+...
+default:
+  value = 0;
+}
+
+return {
+  key: crypto.randomUUID(),
+  name: c.name,
+}
+});
+
+
+ */
+
 const deckOfCards: CardStack = [
   {
     key: crypto.randomUUID(),
